@@ -1,0 +1,53 @@
+{
+  "name": "alkaidmap-mcp",
+  "version": "1.0.0",
+  "description": "Zero-cost, privacy-first MCP server for international trade operations: B/L consignee & NVOCC cleaning, sender DNS deliverability audit, B2B email pre-cleaning, 44-country customs data transparency matrix, and WCO HS 2022 6-digit lookup.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://alkaidmap.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alkaidmap/alkaidmap-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "b2b-trade",
+    "bill-of-lading",
+    "nvocc",
+    "customs-data",
+    "hs-code",
+    "wco-hs2022",
+    "spf-dmarc-dkim",
+    "email-deliverability",
+    "email-cleaning"
+  ],
+  "bin": {
+    "alkaidmap-mcp": "./dist/index.js"
+  },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "files": [
+    "dist",
+    "data/hs2022.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/mcp.e2e.test.mjs",
+    "prepublishOnly": "npm run test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}
