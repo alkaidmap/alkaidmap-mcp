@@ -2,6 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785376.svg)](https://doi.org/10.5281/zenodo.25785376)
 [![npm version](https://img.shields.io/npm/v/alkaidmap-mcp.svg)](https://www.npmjs.com/package/alkaidmap-mcp)
+[![Glama MCP Server](https://glama.ai/mcp/servers/alkaidmap/alkaidmap-mcp/badges/score.svg)](https://glama.ai/mcp/servers/alkaidmap/alkaidmap-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 A zero-cost, privacy-first **Model Context Protocol (MCP)** server for international B2B trade operations and outbound infrastructure.
@@ -47,6 +48,10 @@ Add the following entry to your MCP client configuration file (e.g. `claude_desk
   }
 }
 ```
+
+### Try Online on Glama
+
+You can inspect all 5 tools, review the server's quality score, and test `alkaidmap-mcp` directly in your browser using the [MCP Inspector](https://glama.ai/mcp/inspector) on the [Alkaid-Map Glama MCP listing](https://glama.ai/mcp/servers/alkaidmap/alkaidmap-mcp) before installing locally.
 
 ### Run from Local Source
 
@@ -109,9 +114,11 @@ node dist/index.js
 
 ---
 
-## Web Interface & Source
+## Web Interface & Contact
 
 Browser-based interactive versions of these utilities (no login required) and the full B2B trade intelligence workspace are hosted at [alkaidmap.com](https://alkaidmap.com).
+
+For technical feedback, data-coverage corrections, or enterprise inquiries, contact [support@alkaidmap.com](mailto:support@alkaidmap.com).
 
 ## Citation
 
