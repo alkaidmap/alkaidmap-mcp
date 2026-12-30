@@ -1,5 +1,9 @@
 # alkaidmap-mcp
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785376.svg)](https://doi.org/10.5281/zenodo.25785376)
+[![npm version](https://img.shields.io/npm/v/alkaidmap-mcp.svg)](https://www.npmjs.com/package/alkaidmap-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 A zero-cost, privacy-first **Model Context Protocol (MCP)** server for international B2B trade operations and outbound infrastructure.
 
 All core cleaning, classification, customs coverage checks, and WCO HS 2022 lookups execute **100% locally in-process** with zero paid API keys and zero data retention. Only `inspect_sender_dns` performs read-only public DNS-over-HTTPS (DoH) and RDAP lookups.
@@ -93,6 +97,23 @@ node dist/index.js
 ## Web Interface & Source
 
 Browser-based interactive versions of these utilities are hosted at [alkaidmap.com](https://alkaidmap.com) (free, no login required).
+
+## License
+
+## Citation
+
+If you reference `alkaidmap-mcp` in technical documentation, benchmarks, or research workflows:
+
+```bibtex
+@software{alkaidmap_mcp_2026,
+  author       = {AlkaidMap},
+  title        = {{alkaidmap-mcp: Zero-API-Key MCP Server for International Trade Data Cleaning, Sender DNS Auditing, and HS 2022 Lookup}},
+  version      = {1.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25785376},
+  url          = {https://doi.org/10.5281/zenodo.25785376}
+}
+```
 
 ## License
 
