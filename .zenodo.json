@@ -1,0 +1,38 @@
+{
+  "title": "alkaidmap-mcp: Zero-API-Key MCP Server for International Trade Data Cleaning, Sender DNS Auditing, and HS 2022 Lookup",
+  "description": "Open-source Model Context Protocol (MCP) server providing five deterministic, zero-API-key operational utilities for international B2B trade workflows: Bill of Lading consignee & NVOCC/freight-forwarder cleaning (150+ multilingual rules), live sender DNS/SPF/DKIM/DMARC/DNSBL deliverability auditing via public DoH, B2B email pre-cleaning, 44-country customs data transparency verification, and WCO HS 2022 6-digit tariff code lookup.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "AlkaidMap",
+      "affiliation": "AlkaidMap"
+    }
+  ],
+  "keywords": [
+    "Model Context Protocol",
+    "MCP",
+    "international trade",
+    "bill of lading",
+    "NVOCC",
+    "customs data",
+    "HS 2022",
+    "email deliverability",
+    "SPF",
+    "DMARC",
+    "DKIM"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.npmjs.com/package/alkaidmap-mcp",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://alkaidmap.com",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
