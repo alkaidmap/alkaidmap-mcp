@@ -94,11 +94,24 @@ node dist/index.js
 
 ---
 
+## Local Free MCP vs. Alkaid-Map Cloud
+
+`alkaidmap-mcp` is an open-source, offline-first utility server for pre-cleaning and public lookups. When you need live shipment records, buyer penetration, or verified decision-maker contacts, use the full cloud platform at [alkaidmap.com](https://alkaidmap.com):
+
+| Capability | `alkaidmap-mcp` (Local Free / MIT) | [Alkaid-Map Cloud](https://alkaidmap.com) |
+|---|---|---|
+| B/L Consignee & NVOCC Cleaning | 150+ public NVOCC/carrier/bank rules (offline) | Full production filter + live 44-country B/L & customs search |
+| `TO ORDER` & Masked Buyer Penetration | Extracts Notify Party from your own file | Cross-references live shipment history & company registries |
+| Company & Decision-Maker Enrichment | Not included (zero paid API calls) | Official domain resolution, company profile & key buyer roles |
+| Email Verification | Offline syntax, typo, disposable & role classifier | Live multi-source SMTP & catch-all verification (0 cost on bounce) |
+| 44-Country Customs Matrix & HS 2022 | Full offline reference lookup | Integrated with live HS-code importer discovery & Excel exports |
+| Pricing & Privacy | Free forever, MIT license, 0 data leaves your machine | Pay-as-you-go credits, zero PII retention |
+
+---
+
 ## Web Interface & Source
 
-Browser-based interactive versions of these utilities are hosted at [alkaidmap.com](https://alkaidmap.com) (free, no login required).
-
-## License
+Browser-based interactive versions of these utilities (no login required) and the full B2B trade intelligence workspace are hosted at [alkaidmap.com](https://alkaidmap.com).
 
 ## Citation
 
@@ -108,7 +121,7 @@ If you reference `alkaidmap-mcp` in technical documentation, benchmarks, or rese
 @software{alkaidmap_mcp_2026,
   author       = {AlkaidMap},
   title        = {{alkaidmap-mcp: Zero-API-Key MCP Server for International Trade Data Cleaning, Sender DNS Auditing, and HS 2022 Lookup}},
-  version      = {1.0.0},
+  version      = {1.0.1},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25785376},
   url          = {https://doi.org/10.5281/zenodo.25785376}

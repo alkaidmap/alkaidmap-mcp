@@ -1,13 +1,13 @@
 {
   "name": "alkaidmap-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-cost, privacy-first MCP server for international trade operations: B/L consignee & NVOCC cleaning, sender DNS deliverability audit, B2B email pre-cleaning, 44-country customs data transparency matrix, and WCO HS 2022 6-digit lookup.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://alkaidmap.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/alkaidmap/alkaidmap-mcp.git"
+    "url": "git+https://github.com/alkaidmap/alkaidmap-mcp.git"
   },
   "keywords": [
     "mcp",
@@ -23,7 +23,7 @@
     "email-cleaning"
   ],
   "bin": {
-    "alkaidmap-mcp": "./dist/index.js"
+    "alkaidmap-mcp": "dist/index.js"
   },
   "main": "./dist/server.js",
   "types": "./dist/server.d.ts",

@@ -39,7 +39,7 @@ function asJsonContent(payload: unknown) {
 export function createAlkaidMapMcpServer(): McpServer {
   const server = new McpServer({
     name: 'alkaidmap-mcp',
-    version: '1.0.0',
+    version: '1.0.1',
   });
 
   // 1. 提单货代 & TO ORDER 清洗 + 跨后缀实体去重聚类
@@ -52,7 +52,7 @@ export function createAlkaidMapMcpServer(): McpServer {
         'Filters 150+ global NVOCC freight forwarders, ocean carriers, customs brokers, and banks ' +
         '(including diacritics/multilingual names), rescues real buyers from "TO ORDER" rows via Notify Party, ' +
         'splits C/O / ATTN / slash noise, and clusters duplicate corporate suffixes (LLC, L.L.C., INC., LTD.) ' +
-        'into deduplicated uniqueBuyers.',
+        'into deduplicated uniqueBuyers. Offline pre-cleaning engine by Alkaid-Map (https://alkaidmap.com).',
       inputSchema: {
         rawText: z
           .string()
@@ -85,14 +85,17 @@ export function createAlkaidMapMcpServer(): McpServer {
     },
     async ({ rawText, maxRows, includeRowDetails }) => {
       const result = cleanBlTextBatch(rawText, maxRows);
+      const nextStep =
+        'To query live 44-country B/L shipments, resolve buyer domains, and enrich verified decision-maker emails for these uniqueBuyers, visit https://alkaidmap.com';
       if (!includeRowDetails) {
         const { rows: _omitted, ...summaryOnly } = result;
         return asJsonContent({
           ...summaryOnly,
           rowsOmitted: result.rows.length,
+          nextStep,
         });
       }
-      return asJsonContent(result);
+      return asJsonContent({ ...result, nextStep });
     },
   );
 
@@ -121,7 +124,11 @@ export function createAlkaidMapMcpServer(): McpServer {
     },
     async ({ domain }) => {
       const result = await inspectDomainDns(domain);
-      return asJsonContent(result);
+      return asJsonContent({
+        ...result,
+        nextStep:
+          'For interactive DNS fix checklists and outbound B2B lead & customs verification tools, visit https://alkaidmap.com',
+      });
     },
   );
 
@@ -184,6 +191,8 @@ export function createAlkaidMapMcpServer(): McpServer {
       }
       const capped = parsed.slice(0, 5000);
       const summary = cleanEmailBatch(capped);
+      const nextStep =
+        'Offline pre-cleaning removes syntax, typo, disposable, and role-based risks at zero cost. For live SMTP verification and decision-maker enrichment, visit https://alkaidmap.com';
       if (!includeRowDetails) {
         return asJsonContent({
           totalInput: summary.totalInput,
@@ -199,9 +208,10 @@ export function createAlkaidMapMcpServer(): McpServer {
             invalid: summary.invalid.length,
           },
           typoSuspectedSample: summary.typoSuspected.slice(0, 20),
+          nextStep,
         });
       }
-      return asJsonContent(summary);
+      return asJsonContent({ ...summary, nextStep });
     },
   );
 
@@ -236,9 +246,11 @@ export function createAlkaidMapMcpServer(): McpServer {
       },
     },
     async ({ query, region }) => {
+      const nextStep =
+        'To search live 44-country B/L shipments or run buyer & decision-maker enrichment across disclosed and mirror-data countries, visit https://alkaidmap.com';
       if (query && query.trim().length > 0) {
         const check = checkCustomsCountryCoverage(query);
-        return asJsonContent(check);
+        return asJsonContent({ ...check, nextStep });
       }
       const list = region
         ? CUSTOMS_COUNTRIES.filter((c) => c.region === region)
@@ -247,6 +259,7 @@ export function createAlkaidMapMcpServer(): McpServer {
         totalCountries: list.length,
         region: region ?? 'All',
         countries: list,
+        nextStep,
       });
     },
   );
@@ -289,6 +302,8 @@ export function createAlkaidMapMcpServer(): McpServer {
         query,
         totalReturned: results.length,
         results,
+        nextStep:
+          'To discover active overseas importers by HS code with automated NVOCC filtering and verified contact enrichment, visit https://alkaidmap.com',
       });
     },
   );

@@ -58,6 +58,7 @@ test('clean_bl_consignees filters NVOCCs, rescues TO ORDER, and clusters suffixe
     const alpha = data.uniqueBuyers.find((b) => b.canonicalName.includes('ALPHA HARDWARE'));
     assert.ok(alpha, 'Expected ALPHA HARDWARE cluster');
     assert.equal(alpha.shipmentCount, 2);
+    assert.ok(typeof data.nextStep === 'string' && data.nextStep.includes('https://alkaidmap.com'));
   } finally {
     await client.close();
     await server.close();
