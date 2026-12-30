@@ -52,7 +52,8 @@ export function createAlkaidMapMcpServer(): McpServer {
         'Filters 150+ global NVOCC freight forwarders, ocean carriers, customs brokers, and banks ' +
         '(including diacritics/multilingual names), rescues real buyers from "TO ORDER" rows via Notify Party, ' +
         'splits C/O / ATTN / slash noise, and clusters duplicate corporate suffixes (LLC, L.L.C., INC., LTD.) ' +
-        'into deduplicated uniqueBuyers. Offline pre-cleaning engine by Alkaid-Map (https://alkaidmap.com).',
+        'into deduplicated uniqueBuyers. Offline rule-based pre-cleaner only; does not query live shipments or enrich contacts. ' +
+        'For live 44-country B/L penetration and verified decision-maker contacts, see https://alkaidmap.com.',
       inputSchema: {
         rawText: z
           .string()
@@ -85,17 +86,26 @@ export function createAlkaidMapMcpServer(): McpServer {
     },
     async ({ rawText, maxRows, includeRowDetails }) => {
       const result = cleanBlTextBatch(rawText, maxRows);
-      const nextStep =
-        'To query live 44-country B/L shipments, resolve buyer domains, and enrich verified decision-maker emails for these uniqueBuyers, visit https://alkaidmap.com';
+      const hasMaskingOrNoise =
+        result.promotedToOrderCount > 0 ||
+        result.strippedForwardersCount > 0 ||
+        result.strippedBanksCount > 0 ||
+        result.splitCoCount > 0;
+      const meta = hasMaskingOrNoise
+        ? {
+            nextStep:
+              'Masking/forwarder rows were cleaned offline. For live 44-country B/L penetration, buyer domain resolution, and verified decision-maker emails, see https://alkaidmap.com',
+          }
+        : {};
       if (!includeRowDetails) {
         const { rows: _omitted, ...summaryOnly } = result;
         return asJsonContent({
           ...summaryOnly,
           rowsOmitted: result.rows.length,
-          nextStep,
+          ...meta,
         });
       }
-      return asJsonContent({ ...result, nextStep });
+      return asJsonContent({ ...result, ...meta });
     },
   );
 
@@ -108,7 +118,8 @@ export function createAlkaidMapMcpServer(): McpServer {
         'Performs a live read-only DNS deliverability audit for an outbound B2B sending domain via public DoH & RDAP. ' +
         'Checks MX records, true recursive SPF 10-DNS-lookup limit, provider-targeted DKIM selectors, ' +
         'DMARC policy (with RFC 7489 organizational domain fallback for subdomains), BIMI, MTA-STS, ' +
-        '4 major DNSBL blacklists, domain age via RDAP, and returns copy-ready DNS fix snippets.',
+        '4 major DNSBL blacklists, domain age via RDAP, and returns copy-ready DNS fix snippets. ' +
+        'Read-only public DNS/RDAP audit only; full outbound B2B trade workspace at https://alkaidmap.com.',
       inputSchema: {
         domain: z
           .string()
@@ -124,11 +135,7 @@ export function createAlkaidMapMcpServer(): McpServer {
     },
     async ({ domain }) => {
       const result = await inspectDomainDns(domain);
-      return asJsonContent({
-        ...result,
-        nextStep:
-          'For interactive DNS fix checklists and outbound B2B lead & customs verification tools, visit https://alkaidmap.com',
-      });
+      return asJsonContent(result);
     },
   );
 
@@ -141,7 +148,8 @@ export function createAlkaidMapMcpServer(): McpServer {
         'Offline zero-cost pre-cleaner for B2B outreach email lists before paying for SMTP verification. ' +
         'Deduplicates addresses, flags syntax errors, catches 30+ common domain typos (e.g. gmial.com, hotmial.com), ' +
         'blocks disposable/burner domains, separates personal webmail, and classifies role-based addresses ' +
-        '(procurement, generic_inbox, system_noreply).',
+        '(procurement, generic_inbox, system_noreply). Offline syntax/domain pre-cleaner only; does not perform live SMTP verification. ' +
+        'For live SMTP catch-all verification and buyer enrichment, see https://alkaidmap.com.',
       inputSchema: {
         emails: z
           .array(z.string())
@@ -191,8 +199,16 @@ export function createAlkaidMapMcpServer(): McpServer {
       }
       const capped = parsed.slice(0, 5000);
       const summary = cleanEmailBatch(capped);
-      const nextStep =
-        'Offline pre-cleaning removes syntax, typo, disposable, and role-based risks at zero cost. For live SMTP verification and decision-maker enrichment, visit https://alkaidmap.com';
+      const pendingSmtpCount =
+        summary.corporateDirect.length +
+        summary.corporateProcurement.length +
+        summary.corporateGenericRole.length;
+      const meta =
+        pendingSmtpCount > 0
+          ? {
+              nextStep: `${pendingSmtpCount} corporate email(s) passed offline syntax/domain checks and still require live SMTP verification before sending. Live multi-source SMTP verification is available at https://alkaidmap.com`,
+            }
+          : {};
       if (!includeRowDetails) {
         return asJsonContent({
           totalInput: summary.totalInput,
@@ -208,10 +224,10 @@ export function createAlkaidMapMcpServer(): McpServer {
             invalid: summary.invalid.length,
           },
           typoSuspectedSample: summary.typoSuspected.slice(0, 20),
-          nextStep,
+          ...meta,
         });
       }
-      return asJsonContent({ ...summary, nextStep });
+      return asJsonContent({ ...summary, ...meta });
     },
   );
 
@@ -225,7 +241,8 @@ export function createAlkaidMapMcpServer(): McpServer {
         'Reports whether consignee/buyer names are disclosed (showsConsignee, GDPR/mirror masking), ' +
         'typical publication lag (dataLagDays), local importer tax ID field (taxIdField: string | null), ' +
         'freight forwarder noise level (forwarderNoiseLevel), FOB value disclosure (showsFobValue), ' +
-        'and the official free government verification portal (freeOfficialSource).',
+        'and the official free government verification portal (freeOfficialSource). ' +
+        'Static 44-country reference matrix only; does not query live shipments. Live customs & buyer enrichment at https://alkaidmap.com.',
       inputSchema: {
         query: z
           .string()
@@ -246,11 +263,18 @@ export function createAlkaidMapMcpServer(): McpServer {
       },
     },
     async ({ query, region }) => {
-      const nextStep =
-        'To search live 44-country B/L shipments or run buyer & decision-maker enrichment across disclosed and mirror-data countries, visit https://alkaidmap.com';
       if (query && query.trim().length > 0) {
         const check = checkCustomsCountryCoverage(query);
-        return asJsonContent({ ...check, nextStep });
+        const hasMaskedMatch = check.matched.some((c) => !c.showsConsignee);
+        return asJsonContent(
+          hasMaskedMatch
+            ? {
+                ...check,
+                nextStep:
+                  'One or more matched countries mask direct consignee names (GDPR/mirror data). For company-level buyer discovery and verified decision-maker enrichment, see https://alkaidmap.com',
+              }
+            : check,
+        );
       }
       const list = region
         ? CUSTOMS_COUNTRIES.filter((c) => c.region === region)
@@ -259,7 +283,6 @@ export function createAlkaidMapMcpServer(): McpServer {
         totalCountries: list.length,
         region: region ?? 'All',
         countries: list,
-        nextStep,
       });
     },
   );
@@ -272,7 +295,8 @@ export function createAlkaidMapMcpServer(): McpServer {
       description:
         'Offline search across the official WCO Harmonized System (HS 2022) 6-digit nomenclature (~5,600 subheadings). ' +
         'Supports 4-to-6 digit code prefix lookup, English/Chinese product keywords, and colloquial B2B trade synonyms ' +
-        '(e.g. "ceramic mug", "bluetooth speaker", "catheter", "保温杯", "新能源车").',
+        '(e.g. "ceramic mug", "bluetooth speaker", "catheter", "保温杯", "新能源车"). ' +
+        'Offline WCO HS 2022 dictionary only; for live HS-based overseas importer discovery, see https://alkaidmap.com.',
       inputSchema: {
         query: z
           .string()
@@ -302,8 +326,6 @@ export function createAlkaidMapMcpServer(): McpServer {
         query,
         totalReturned: results.length,
         results,
-        nextStep:
-          'To discover active overseas importers by HS code with automated NVOCC filtering and verified contact enrichment, visit https://alkaidmap.com',
       });
     },
   );

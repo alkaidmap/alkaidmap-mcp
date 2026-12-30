@@ -88,6 +88,7 @@ test('clean_b2b_emails classifies typos, disposables, personal, and role-based e
     assert.equal(data.disposable.length, 1);
     assert.equal(data.personal.length, 1);
     assert.equal(data.invalid.length, 1);
+    assert.ok(typeof data.nextStep === 'string' && data.nextStep.includes('https://alkaidmap.com'));
   } finally {
     await client.close();
     await server.close();
@@ -106,6 +107,7 @@ test('check_customs_coverage returns exact match for DE and full 44-country matr
     assert.equal(de.matched[0].code, 'DE');
     assert.equal(de.matched[0].showsConsignee, false);
     assert.equal(de.matched[0].docType, 'Mirror / Statistical');
+    assert.ok(typeof de.nextStep === 'string' && de.nextStep.includes('https://alkaidmap.com'));
 
     const allRes = await client.callTool({
       name: 'check_customs_coverage',
@@ -113,6 +115,7 @@ test('check_customs_coverage returns exact match for DE and full 44-country matr
     });
     const all = parseToolJson(allRes);
     assert.equal(all.totalCountries, 44);
+    assert.equal(all.nextStep, undefined);
   } finally {
     await client.close();
     await server.close();

@@ -4,6 +4,7 @@
   "description": "Zero-cost, privacy-first MCP server for international trade operations: B/L consignee & NVOCC cleaning, sender DNS deliverability audit, B2B email pre-cleaning, 44-country customs data transparency matrix, and WCO HS 2022 6-digit lookup.",
   "type": "module",
   "license": "MIT",
+  "author": "Alkaid-Map <dev@alkaidmap.com> (https://alkaidmap.com)",
   "homepage": "https://alkaidmap.com",
   "repository": {
     "type": "git",
@@ -13,6 +14,7 @@
     "mcp",
     "model-context-protocol",
     "b2b-trade",
+    "b2b-lead-enrichment",
     "bill-of-lading",
     "nvocc",
     "customs-data",
