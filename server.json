@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.alkaidmap/alkaidmap-mcp",
+  "title": "Alkaid-Map Trade Ops MCP",
+  "description": "Offline B2B trade MCP: B/L NVOCC cleaner, DNS audit, email cleaner, 44-country customs & HS 2022.",
+  "websiteUrl": "https://alkaidmap.com",
+  "repository": {
+    "url": "https://github.com/alkaidmap/alkaidmap-mcp",
+    "source": "github"
+  },
+  "version": "1.0.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "alkaidmap-mcp",
+      "version": "1.0.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
