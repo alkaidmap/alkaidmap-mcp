@@ -4,6 +4,8 @@
 [![npm version](https://img.shields.io/npm/v/alkaidmap-mcp.svg)](https://www.npmjs.com/package/alkaidmap-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/alkaidmap/alkaidmap-mcp/badges/score.svg)](https://glama.ai/mcp/servers/alkaidmap/alkaidmap-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-alkaidmap-alkaidmap-mcp-f2a071bb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-alkaidmap-alkaidmap-mcp-f2a071bb)
+
 
 A zero-cost, privacy-first **Model Context Protocol (MCP)** server for international B2B trade operations and outbound infrastructure.
 
