@@ -3,6 +3,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785376.svg)](https://doi.org/10.5281/zenodo.25785376)
 [![npm version](https://img.shields.io/npm/v/alkaidmap-mcp.svg)](https://www.npmjs.com/package/alkaidmap-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/alkaidmap/alkaidmap-mcp/badges/score.svg)](https://glama.ai/mcp/servers/alkaidmap/alkaidmap-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-Official%20OIDC-0F766E)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alkaidmap%2Falkaidmap-mcp/versions/latest)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/alkaidmap/alkaidmap-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 A zero-cost, privacy-first **Model Context Protocol (MCP)** server for international B2B trade operations and outbound infrastructure.
