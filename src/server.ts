@@ -39,7 +39,7 @@ function asJsonContent(payload: unknown) {
 export function createAlkaidMapMcpServer(): McpServer {
   const server = new McpServer({
     name: 'alkaidmap-mcp',
-    version: '1.0.2',
+    version: '1.0.3',
   });
 
   // 1. 提单货代 & TO ORDER 清洗 + 跨后缀实体去重聚类
