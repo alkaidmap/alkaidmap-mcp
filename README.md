@@ -93,11 +93,17 @@ node dist/index.js
 
 ---
 
-## Privacy & Zero-Retention Architecture
+## Security & Permission Scope (Filesystem & Network Audit)
 
-- **No telemetry, no analytics, no API keys required.**
-- `clean_bl_consignees`, `clean_b2b_emails`, `check_customs_coverage`, and `lookup_hs2022_code` never make network requests.
-- `inspect_sender_dns` only issues read-only public DNS-over-HTTPS (Cloudflare / Google) and RDAP queries for the requested domain.
+Automated static security scanners may flag MCP servers that import both `node:fs` and outbound `fetch()`. Below is the exact, verifiable permission boundary of `alkaidmap-mcp` (auditable directly in `src/`):
+
+| Capability / Permission | Exact Scope in `alkaidmap-mcp` | Verifiable Source |
+|---|---|---|
+| **Filesystem Read** | **Single static bundled asset only**: `readFileSync()` loads the packaged `data/hs2022.json` (WCO HS 2022 nomenclature) once at startup. **Never** reads arbitrary user paths, environment variables (`process.env`), SSH keys, or browser storage. | `src/server.ts` (L1, L20) |
+| **Filesystem Write / Shell** | **None (0 calls)**. No `writeFile`, no temp files, no `child_process`, no shell execution. | Entire `src/` |
+| **Outbound Network** | **Only `inspect_sender_dns`** performs read-only `GET` requests to public DNS-over-HTTPS (`cloudflare-dns.com`, `dns.google`) and public ICANN RDAP (`rdap.verisign.com`, `rdap.org`) for the single domain passed in `domain`. **Never** sends user lists, B/L rows, or telemetry to Alkaid-Map or third parties. | `src/engines/dnsInspector.ts` |
+| **100% Offline Tools** | `clean_bl_consignees`, `clean_b2b_emails`, `check_customs_coverage`, and `lookup_hs2022_code` make **zero network requests** and execute strictly in local process memory. | `src/engines/` |
+| **Telemetry & Credentials** | **Zero telemetry, zero analytics, zero API keys required.** | Entire `src/` |
 
 ---
 
@@ -112,7 +118,15 @@ node dist/index.js
 | Company & Decision-Maker Enrichment | Not included (zero paid API calls) | Official domain resolution, company profile & key buyer roles |
 | Email Verification | Offline syntax, typo, disposable & role classifier | Live multi-source SMTP & catch-all verification (0 cost on bounce) |
 | 44-Country Customs Matrix & HS 2022 | Full offline reference lookup | Integrated with live HS-code importer discovery & Excel exports |
-| Pricing & Privacy | Free forever, MIT license, 0 data leaves your machine | Pay-as-you-go credits, zero PII retention |
+| Pricing & Privacy | Free forever, MIT license, 0 data leaves your machine | Pay-as-you-go credits, zero PII retention, GDPR-aligned B2B provenance |
+
+### Alkaid-Map Cloud Data Provenance & GDPR Summary
+
+For teams evaluating **Alkaid-Map Cloud** alongside this local MCP server (full details at [alkaidmap.com/security/](https://alkaidmap.com/security/)):
+
+- **Data Sources & Provenance**: Trade records come from lawful public/licensed customs declarations and ocean Bills of Lading across 44 markets. Company and B2B work-contact enrichment aggregates public corporate websites and compliant B2B business directories—never consumer PII, never scraped private inboxes, and unlocked buyer lists never flow back into any shared database.
+- **GDPR & Regional Disclosure Boundaries**: Strictly B2B corporate entities and work contacts processed under GDPR Article 6(1)(f) legitimate interest; the 9 EU/GDPR statistical markets are transparently documented with masked consignee boundaries. Data removal requests (`dev@alkaidmap.com`) are acknowledged within 48 hours.
+- **Verification Accuracy Guarantee**: Every unlocked work email runs through live SMTP & Catch-All verification at query time; invalid, undeliverable, or unfound emails automatically cost **0 credits**.
 
 ---
 
